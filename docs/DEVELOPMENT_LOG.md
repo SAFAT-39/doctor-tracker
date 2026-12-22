@@ -19,3 +19,10 @@ request succeed; query plans checked with `explain()`.
 
 **Known limitations:** behind a proxy, users may share one login rate limit; date filters
 use UTC days. Vercel deployment setup is still to do.
+
+## Frontend step 1: foundation
+- Added shadcn/ui components, TanStack Query and a small `api()` request helper.
+- Set the brand colour, fixed the font variable and removed the unused dark theme.
+
+**Verified:** lint, type check and build pass; the `api()` helper was checked with four
+temporary cases (success, empty response, validation error, non-JSON error).

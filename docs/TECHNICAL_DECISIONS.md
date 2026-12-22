@@ -34,3 +34,16 @@
 - **Choice:** `skip` and `limit`, which gives page numbers and a total.
 - **Alternative and trade-off:** cursor pagination is faster for very deep pages but cannot jump to a page.
 - **Interview:** "Right for an admin table; I'd switch to cursors for very large or infinite lists."
+
+## TanStack Query for server data
+- **Problem:** every page needs loading, error, caching and refresh-after-change behaviour.
+- **Choice:** TanStack Query with a `fetch` helper. No global state library.
+- **Alternatives:** `useEffect` + `fetch` (rebuild all of that by hand); Redux (suited to client state, which we have little of).
+- **Trade-off:** one more dependency and query keys to manage.
+- **Interview:** "My state is mostly server data, so I used a tool that caches it instead of copying it into a store."
+
+## shadcn/ui for components
+- **Choice:** component source copied into `components/ui`, styled with Tailwind.
+- **Alternative:** MUI, which is quicker to start but harder to restyle.
+- **Trade-off:** we own and maintain the component code.
+- **Interview:** "Accessible building blocks that I can read and change."
