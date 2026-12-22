@@ -5,3 +5,9 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# Personal notes, kept locally
+docs/*.md
+
+# Written by `next dev` for AI tools
+client/AGENTS.md

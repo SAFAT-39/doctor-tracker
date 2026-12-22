@@ -6,6 +6,23 @@ quickly with search, filters and pagination, and see how the practice is doing o
 analytics dashboard. It works on desktop and mobile, and is built as a Next.js web app
 talking to a separate Express REST API backed by MongoDB.
 
+**Live demo:** https://doctor-tracker-web-roan.vercel.app (admin login shared separately)
+
+## Screenshots
+
+### Desktop
+
+![Dashboard with totals and charts](docs/screenshots/desktop-dashboard.png)
+![Doctor list with search and filters](docs/screenshots/desktop-doctors.png)
+![Patient list with search and filters](docs/screenshots/desktop-patients.png)
+![Login page](docs/screenshots/desktop-login.png)
+
+### Mobile
+
+| Dashboard | Doctors | Patients |
+|---|---|---|
+| <img src="docs/screenshots/mobile-dashboard.png" width="240" alt="Dashboard on a phone"> | <img src="docs/screenshots/mobile-doctors.png" width="240" alt="Doctor list on a phone"> | <img src="docs/screenshots/mobile-patients.png" width="240" alt="Patient list on a phone"> |
+
 ## Features
 
 - **Authentication:** admin login, protected pages and API routes, logout.
@@ -45,7 +62,7 @@ server/                 Express REST API
   src/config, utils/    environment, database, shared helpers
   src/scripts/seed.ts   admin account and demo data
   tests/                API tests
-docs/                   detailed documentation
+docs/screenshots/       images used in this README
 ```
 
 ## Local setup
@@ -156,7 +173,14 @@ All routes are under `/api`. Everything except health, login and logout needs a 
 | PATCH, DELETE | `/patients/:id` | Edit or delete a patient |
 | GET | `/dashboard` | Totals and chart data |
 
-Parameters, responses and errors: [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md).
+**List parameters:** `page`, `limit` (10 by default, 100 at most), `search`, `from`, `to`
+(YYYY-MM-DD, inclusive, UTC). Doctors also take `specialization` and `hospital`;
+patients take `condition`, `gender` and `doctorId`.
+
+**List response:** `{ items, total, page, totalPages }`
+
+**Errors:** `{ message, errors?: [{ field, message }] }` with status 400, 401, 403, 404,
+409 (duplicate email), 429 (too many failed logins) or 500.
 
 ## Database and performance
 
@@ -170,7 +194,10 @@ patients are searched on their own.
 - Dashboard aggregations run in parallel.
 - Search waits for a 300 ms pause, so typing a word sends one request.
 
-Schemas, indexes and `explain()` results: [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md).
+| Collection | Indexes |
+|---|---|
+| `doctors` | unique `email`; `createdAt`; `specialization, createdAt`; `hospital, createdAt`; `searchTokens` |
+| `patients` | `admissionDate`; `doctorId, admissionDate`; `condition, admissionDate`; `searchTokens` |
 
 ## Technical decisions
 
@@ -219,9 +246,6 @@ word.
 **Trade-offs.** `rah` finds "Rahman" but `hman` does not. The tokens must be updated
 whenever a name, email or phone changes, and search results are sorted in memory.
 
-More decisions (cookie authentication, pagination, charts and others):
-[docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md).
-
 ## Testing
 
 With MongoDB running locally:
@@ -236,15 +260,28 @@ The tests use a separate `doctor_tracker_test` database, which they drop.
 Other checks: `npm run lint` in both apps, `npm run typecheck` in `server`, and
 `npx tsc --noEmit` in `client`.
 
-## Production build
+## Deployment
+
+The app runs on Vercel as two projects from this repository, with MongoDB Atlas.
+
+| Project | Root directory | Environment variables |
+|---|---|---|
+| API (https://doctor-tracker-nu-eight.vercel.app) | `server` | `MONGODB_URI`, `JWT_SECRET` |
+| Web app (https://doctor-tracker-web-roan.vercel.app) | `client` | `API_URL`, the API address |
+
+1. In Atlas, under Network Access, allow `0.0.0.0/0`, because Vercel's addresses change.
+2. Deploy the API and check that `/api/health` returns `{"status":"ok"}`.
+3. Deploy the web app. `API_URL` is read at build time, so redeploy after changing it.
+4. Run `npm run seed` once from your computer, with `server/.env` pointing at Atlas.
+
+To run a production build yourself:
 
 ```bash
 cd server && npm run build && npm start
 cd client && npm run build && npm start
 ```
 
-Set `API_URL` before building the web app, and `NODE_ENV=production` for the API so that
-the login cookie is sent only over HTTPS. The app has not been deployed yet.
+Set `NODE_ENV=production` for the API so the login cookie is sent only over HTTPS.
 
 ## Limitations and next steps
 
