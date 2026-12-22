@@ -2,7 +2,6 @@
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useEffect } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Pagination } from "@/components/shared/pagination";
 import { StateMessage } from "@/components/shared/state-message";
@@ -13,6 +12,7 @@ import { usePatients } from "@/features/patients/api";
 import { DeletePatientButton } from "@/features/patients/delete-patient-button";
 import { PatientTable } from "@/features/patients/patient-table";
 import { useListParams } from "@/hooks/use-list-params";
+import { usePastLastPage } from "@/hooks/use-past-last-page";
 import { useDoctor, type Doctor } from "./api";
 
 function DoctorPatients({ doctor }: { doctor: Doctor }) {
@@ -21,11 +21,7 @@ function DoctorPatients({ doctor }: { doctor: Doctor }) {
   const query = new URLSearchParams({ doctorId: doctor._id, page });
   const { data, error, isPlaceholderData, refetch } = usePatients(query.toString());
 
-  // Deleting the only patient on the last page would leave an empty page behind.
-  const pastLastPage = !!data && !isPlaceholderData && data.totalPages > 0 && data.page > data.totalPages;
-  useEffect(() => {
-    if (pastLastPage) setParams({ page: String(data.totalPages) });
-  }, [pastLastPage, data, setParams]);
+  usePastLastPage(data, isPlaceholderData, setParams);
 
   if (error) {
     return (

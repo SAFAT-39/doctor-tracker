@@ -2,7 +2,8 @@ interface SelectFilterProps {
   label: string;
   allLabel: string;
   value: string;
-  options: string[];
+  // Plain text, or a value with a different label (such as an id with a name).
+  options: (string | { value: string; label: string })[];
   onChange: (value: string) => void;
 }
 
@@ -15,9 +16,14 @@ export function SelectFilter({ label, allLabel, value, options, onChange }: Sele
       {label}
       <select className={`${fieldClass} text-foreground`} value={value} onChange={(e) => onChange(e.target.value)}>
         <option value="">{allLabel}</option>
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
+        {options.map((option) => {
+          const { value, label } = typeof option === "string" ? { value: option, label: option } : option;
+          return (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          );
+        })}
       </select>
     </label>
   );

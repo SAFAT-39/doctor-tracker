@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
@@ -12,6 +13,7 @@ const conditionColors: Record<Patient["condition"], string> = {
 
 interface PatientTableProps {
   patients: Patient[];
+  showDoctor?: boolean;
   renderActions: (patient: Patient) => React.ReactNode;
 }
 
@@ -19,7 +21,16 @@ function ConditionBadge({ condition }: { condition: Patient["condition"] }) {
   return <Badge className={conditionColors[condition]}>{condition}</Badge>;
 }
 
-export function PatientTable({ patients, renderActions }: PatientTableProps) {
+function DoctorLink({ doctor }: { doctor: Patient["doctorId"] }) {
+  if (!doctor) return <>—</>;
+  return (
+    <Link href={`/doctors/${doctor._id}`} className="hover:text-primary hover:underline">
+      {doctor.name}
+    </Link>
+  );
+}
+
+export function PatientTable({ patients, showDoctor, renderActions }: PatientTableProps) {
   return (
     <>
       <div className="hidden overflow-hidden rounded-xl border bg-background md:block">
@@ -28,6 +39,7 @@ export function PatientTable({ patients, renderActions }: PatientTableProps) {
             <TableRow>
               <TableHead className="pl-4">Patient</TableHead>
               <TableHead>Phone</TableHead>
+              {showDoctor && <TableHead>Doctor</TableHead>}
               <TableHead>Condition</TableHead>
               <TableHead>Diagnosis</TableHead>
               <TableHead>Admitted</TableHead>
@@ -44,6 +56,11 @@ export function PatientTable({ patients, renderActions }: PatientTableProps) {
                   </p>
                 </TableCell>
                 <TableCell>{patient.phone}</TableCell>
+                {showDoctor && (
+                  <TableCell>
+                    <DoctorLink doctor={patient.doctorId} />
+                  </TableCell>
+                )}
                 <TableCell>
                   <ConditionBadge condition={patient.condition} />
                 </TableCell>
@@ -66,6 +83,12 @@ export function PatientTable({ patients, renderActions }: PatientTableProps) {
             <p className="mt-1 text-muted-foreground">
               {patient.age} yrs · {patient.gender} · {patient.diagnosis || "No diagnosis"}
             </p>
+            {showDoctor && (
+              <p className="mt-2">
+                <span className="text-muted-foreground">Doctor: </span>
+                <DoctorLink doctor={patient.doctorId} />
+              </p>
+            )}
             <div className="mt-2 flex items-end justify-between gap-3">
               <div>
                 <p>{patient.phone}</p>

@@ -66,3 +66,11 @@ empty form on reopening. The test doctor was deleted afterwards.
 database: add, validation, cancel and confirm delete, patient count updates, last-page
 deletion, invalid id and mobile layout. The add-doctor checks were rerun. Test data was
 removed afterwards.
+
+## Frontend step 7: patient list
+- `/patients` with search, condition, gender, doctor and admission date filters,
+  pagination, doctor column and delete. Shared empty-last-page logic moved into a hook.
+
+**Verified:** lint, type check and build pass. In headless Chrome against the local
+database: pagination, every filter, inclusive date range, search, delete and mobile
+cards, and the doctor detail last-page case again. Test data was removed afterwards.
