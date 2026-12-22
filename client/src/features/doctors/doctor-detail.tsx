@@ -9,7 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AddPatientDialog } from "@/features/patients/add-patient-dialog";
 import { usePatients } from "@/features/patients/api";
-import { DeletePatientButton } from "@/features/patients/delete-patient-button";
+import { PatientActions } from "@/features/patients/patient-actions";
 import { PatientTable } from "@/features/patients/patient-table";
 import { useListParams } from "@/hooks/use-list-params";
 import { usePastLastPage } from "@/hooks/use-past-last-page";
@@ -35,7 +35,7 @@ function DoctorPatients({ doctor }: { doctor: Doctor }) {
 
   return (
     <div className={isPlaceholderData ? "opacity-60" : undefined} aria-busy={isPlaceholderData}>
-      <PatientTable patients={data.items} renderActions={(patient) => <DeletePatientButton patient={patient} />} />
+      <PatientTable patients={data.items} renderActions={(patient) => <PatientActions patient={patient} />} />
       <Pagination page={data.page} totalPages={data.totalPages} total={data.total} onPageChange={(next) => setParams({ page: String(next) })} />
     </div>
   );

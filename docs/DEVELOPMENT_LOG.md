@@ -74,3 +74,12 @@ removed afterwards.
 **Verified:** lint, type check and build pass. In headless Chrome against the local
 database: pagination, every filter, inclusive date range, search, delete and mobile
 cards, and the doctor detail last-page case again. Test data was removed afterwards.
+
+## Frontend step 8: edit patient
+- Edit button on both patient lists opens a dialog that reuses `PatientForm`, with an
+  extra doctor select so a patient can be moved to another doctor.
+
+**Verified:** lint, type check and build pass. In headless Chrome against the local
+database: pre-filled values, field validation, saving, clearing optional fields,
+discarding on close, moving to another doctor, renaming then searching, and the mobile
+layout. Test data was removed afterwards. Adding a patient was not re-run in the browser.

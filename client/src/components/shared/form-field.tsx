@@ -31,7 +31,7 @@ export function FormField({ label, error, ...inputProps }: FormFieldProps) {
 
 type FormSelectProps = React.ComponentProps<"select"> & {
   label: string;
-  options: readonly string[];
+  options: readonly (string | { value: string; label: string })[];
   error?: string;
 };
 
@@ -48,9 +48,14 @@ export function FormSelect({ label, options, error, ...selectProps }: FormSelect
         {...selectProps}
       >
         <option value="">Select…</option>
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
+        {options.map((option) => {
+          const { value, label } = typeof option === "string" ? { value: option, label: option } : option;
+          return (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          );
+        })}
       </select>
       {error && (
         <p id={`${id}-error`} className="text-sm text-destructive">

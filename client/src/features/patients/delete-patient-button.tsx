@@ -33,17 +33,32 @@ export function DeletePatientButton({ patient }: { patient: Patient }) {
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogTrigger render={<Button variant="ghost" size="icon" aria-label={`Delete ${patient.name}`} />}>
+      <AlertDialogTrigger
+        render={
+          <Button
+            className={"hover: cursor-pointer"}
+            variant="ghost"
+            size="icon"
+            aria-label={`Delete ${patient.name}`}
+          />
+        }
+      >
         <Trash2 className="text-destructive" aria-hidden />
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Delete {patient.name}?</AlertDialogTitle>
-          <AlertDialogDescription>This permanently removes the patient record.</AlertDialogDescription>
+          <AlertDialogDescription>
+            This permanently removes the patient record.
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" onClick={confirm} disabled={deletePatient.isPending}>
+          <AlertDialogAction
+            variant="destructive"
+            onClick={confirm}
+            disabled={deletePatient.isPending}
+          >
             {deletePatient.isPending ? "Deleting…" : "Delete"}
           </AlertDialogAction>
         </AlertDialogFooter>

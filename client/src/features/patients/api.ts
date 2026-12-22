@@ -30,6 +30,8 @@ export interface PatientValues {
   condition: string;
   diagnosis: string;
   admissionDate: string;
+  // Only set when editing: a new patient gets the doctor from the URL.
+  doctorId?: string;
 }
 
 export function usePatients(queryString: string) {
@@ -54,6 +56,14 @@ export function useAddPatient(doctorId: string) {
   return useMutation({
     mutationFn: (patient: PatientValues) =>
       api(`/doctors/${doctorId}/patients`, { method: "POST", body: patient }),
+    onSuccess: refresh,
+  });
+}
+
+export function useUpdatePatient(id: string) {
+  const refresh = useRefreshPatientData();
+  return useMutation({
+    mutationFn: (patient: PatientValues) => api(`/patients/${id}`, { method: "PATCH", body: patient }),
     onSuccess: refresh,
   });
 }

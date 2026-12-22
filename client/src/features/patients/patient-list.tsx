@@ -10,7 +10,7 @@ import { useDoctorOptions } from "@/features/doctors/api";
 import { useListParams } from "@/hooks/use-list-params";
 import { usePastLastPage } from "@/hooks/use-past-last-page";
 import { CONDITIONS, GENDERS, usePatients } from "./api";
-import { DeletePatientButton } from "./delete-patient-button";
+import { PatientActions } from "./patient-actions";
 import { PatientTable } from "./patient-table";
 
 const FILTERS = ["search", "condition", "gender", "doctorId", "from", "to"];
@@ -59,7 +59,7 @@ export function PatientList() {
         <PatientTable
           patients={data.items}
           showDoctor
-          renderActions={(patient) => <DeletePatientButton patient={patient} />}
+          renderActions={(patient) => <PatientActions patient={patient} />}
         />
         <Pagination
           page={data.page}

@@ -17,16 +17,19 @@ const schema = z.object({
   condition: z.string().min(1, "Select a condition"),
   diagnosis: z.string().max(500, "Use at most 500 characters"),
   admissionDate: z.iso.date("Choose the admission date"),
+  doctorId: z.string().min(1, "Select a doctor").optional(),
 });
 
 interface PatientFormProps {
   defaultValues: PatientValues;
   submitLabel: string;
+  // Pass this to let the user move the patient to another doctor.
+  doctors?: { _id: string; name: string }[];
   onSave: (values: PatientValues) => Promise<unknown>;
 }
 
 // Used for adding and editing: the caller decides what saving means.
-export function PatientForm({ defaultValues, submitLabel, onSave }: PatientFormProps) {
+export function PatientForm({ defaultValues, submitLabel, doctors, onSave }: PatientFormProps) {
   const {
     register,
     handleSubmit,
@@ -56,6 +59,16 @@ export function PatientForm({ defaultValues, submitLabel, onSave }: PatientFormP
       <div className="sm:col-span-2">
         <FormField label="Diagnosis (optional)" error={errors.diagnosis?.message} {...register("diagnosis")} />
       </div>
+      {doctors && (
+        <div className="sm:col-span-2">
+          <FormSelect
+            label="Doctor"
+            options={doctors.map((doctor) => ({ value: doctor._id, label: doctor.name }))}
+            error={errors.doctorId?.message}
+            {...register("doctorId")}
+          />
+        </div>
+      )}
 
       {errors.root && (
         <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive sm:col-span-2">
