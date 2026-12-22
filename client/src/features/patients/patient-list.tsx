@@ -97,14 +97,34 @@ export function PatientList() {
           label="Doctor"
           allLabel="All doctors"
           value={value("doctorId")}
-          options={options?.doctors.map((doctor) => ({ value: doctor._id, label: doctor.name })) ?? []}
+          options={
+            options?.doctors.map((doctor) => ({
+              value: doctor._id,
+              label: doctor.name,
+            })) ?? []
+          }
           onChange={(doctorId) => setParams({ doctorId })}
         />
-        <DateFilter label="Admitted from" value={value("from")} max={value("to")} onChange={(from) => setParams({ from })} />
-        <DateFilter label="Admitted to" value={value("to")} min={value("from")} onChange={(to) => setParams({ to })} />
+        <DateFilter
+          label="Admitted from"
+          value={value("from")}
+          max={value("to")}
+          onChange={(from) => setParams({ from })}
+        />
+        <DateFilter
+          label="Admitted to"
+          value={value("to")}
+          min={value("from")}
+          onChange={(to) => setParams({ to })}
+        />
       </div>
       {filtered && (
-        <Button variant="ghost" size="sm" onClick={clearParams}>
+        <Button
+          className={"hover:cursor-pointer"}
+          variant="ghost"
+          size="sm"
+          onClick={clearParams}
+        >
           Clear filters
         </Button>
       )}

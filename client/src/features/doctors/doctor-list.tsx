@@ -83,11 +83,26 @@ export function DoctorList() {
           options={options?.hospitals ?? []}
           onChange={(hospital) => setParams({ hospital })}
         />
-        <DateFilter label="Added from" value={value("from")} max={value("to")} onChange={(from) => setParams({ from })} />
-        <DateFilter label="Added to" value={value("to")} min={value("from")} onChange={(to) => setParams({ to })} />
+        <DateFilter
+          label="Added from"
+          value={value("from")}
+          max={value("to")}
+          onChange={(from) => setParams({ from })}
+        />
+        <DateFilter
+          label="Added to"
+          value={value("to")}
+          min={value("from")}
+          onChange={(to) => setParams({ to })}
+        />
       </div>
       {filtered && (
-        <Button variant="ghost" size="sm" onClick={clearParams}>
+        <Button
+          className={"hover:cursor-pointer"}
+          variant="ghost"
+          size="sm"
+          onClick={clearParams}
+        >
           Clear filters
         </Button>
       )}
