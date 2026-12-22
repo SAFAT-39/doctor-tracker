@@ -10,7 +10,7 @@ interface SelectFilterProps {
 }
 
 const fieldClass =
-  "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+  "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring/50";
 
 export function SelectFilter({ label, allLabel, value, options, onChange }: SelectFilterProps) {
   const id = useId();
