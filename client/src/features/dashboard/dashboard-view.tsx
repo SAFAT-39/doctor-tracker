@@ -69,6 +69,13 @@ export function DashboardView() {
           </Link>
         ))}
       </div>
+      <ChartCard
+        title="Admissions"
+        description="Patients admitted in the last 12 months"
+        data={data.admissionsByMonth}
+      >
+        <MonthlyChart data={data.admissionsByMonth} name="Admissions" />
+      </ChartCard>
     </div>
   );
 }

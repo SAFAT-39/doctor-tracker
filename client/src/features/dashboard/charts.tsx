@@ -14,7 +14,8 @@ const tooltip = {
 
 // "2026-03" becomes "Mar", or "Mar 2026" with the year.
 function formatMonth(value: string, withYear = false) {
-  return new Intl.DateTimeFormat("en-GB", {
+  // en-US gives "Sep"; en-GB gives the wider "Sept".
+  return new Intl.DateTimeFormat("en-US", {
     month: "short",
     year: withYear ? "numeric" : undefined,
     timeZone: "UTC",
@@ -26,7 +27,8 @@ export function MonthlyChart({ data, name }: { data: Count[]; name: string }) {
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={data} margin={{ top: 8, right: 0, bottom: 0, left: 0 }}>
         <CartesianGrid vertical={false} stroke="var(--border)" />
-        <XAxis dataKey="label" tickFormatter={(value) => formatMonth(value)} tick={tick} tickLine={false} />
+        {/* interval={0} shows every month; the smaller text makes them fit on phones. */}
+        <XAxis dataKey="label" interval={0} tickFormatter={(value) => formatMonth(value)} tick={{ ...tick, fontSize: 11 }} tickLine={false} />
         <YAxis allowDecimals={false} width={32} tick={tick} tickLine={false} axisLine={false} />
         <Tooltip {...tooltip} labelFormatter={(value) => formatMonth(String(value), true)} />
         <Bar dataKey="count" name={name} fill={BAR_COLOR} radius={[4, 4, 0, 0]} maxBarSize={24} />
