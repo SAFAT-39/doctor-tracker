@@ -41,7 +41,8 @@ export function SelectMenu({ value, options, placeholder, onChange, ...triggerPr
       <SelectContent
         align="start"
         alignItemWithTrigger={false}
-        className="w-auto max-w-(--available-width) min-w-(--anchor-width) p-1"
+        // About six options are visible; the rest scroll.
+        className="max-h-[min(15rem,var(--available-height))] w-auto max-w-(--available-width) min-w-(--anchor-width) p-1"
       >
         {items.map((item) => (
           <SelectItem key={item.value} value={item.value} className="cursor-pointer py-2 pl-2.5">
