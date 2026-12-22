@@ -1,6 +1,6 @@
 "use client";
 
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import type { Paginated } from "@/types/api";
 
@@ -36,5 +36,16 @@ export function useDoctorOptions() {
     queryKey: ["doctors", "options"],
     queryFn: () => api<DoctorOptions>("/doctors/options"),
     staleTime: 5 * 60_000,
+  });
+}
+
+export type NewDoctor = Pick<Doctor, "name" | "specialization" | "hospital" | "phone" | "email">;
+
+export function useCreateDoctor() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (doctor: NewDoctor) => api("/doctors", { method: "POST", body: doctor }),
+    // Refetches the list and the filter options, which now include the new doctor.
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["doctors"] }),
   });
 }

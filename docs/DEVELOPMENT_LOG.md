@@ -49,3 +49,11 @@ reload, active link, mobile menu opens and closes, no sideways scrolling at 390p
 **Verified:** lint, type check and build pass. In headless Chrome against seed data:
 pagination, search (five keystrokes made one request), filters, refresh keeping state,
 clearing, empty and error states, and mobile cards without sideways scrolling.
+
+## Frontend step 5: add doctor
+- Dialog form with browser and server validation, field-level server errors, suggestions
+  for specialization and hospital, success toast and list refresh.
+
+**Verified:** lint and type check pass. In headless Chrome against the local database:
+field errors, duplicate email, typed values kept, successful save, list refresh and an
+empty form on reopening. The test doctor was deleted afterwards.
