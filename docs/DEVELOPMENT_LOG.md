@@ -34,3 +34,10 @@ temporary cases (success, empty response, validation error, non-JSON error).
 **Verified:** lint, type check and build pass. In headless Chrome: redirect when logged
 out, field errors, wrong password, successful login, cookie hidden from scripts, logout
 and a forged cookie being rejected. Login page checked at desktop and mobile widths.
+
+## Frontend step 3: app layout
+- Shared shell: desktop sidebar, mobile top bar with a slide-in menu, active link
+  highlighting, page header component and placeholder pages.
+
+**Verified:** lint, type check and build pass. In headless Chrome: navigation without
+reload, active link, mobile menu opens and closes, no sideways scrolling at 390px.

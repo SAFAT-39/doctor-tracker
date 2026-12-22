@@ -1,5 +1,6 @@
 "use client";
 
+import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCurrentUser, useLogout } from "@/features/auth/api";
@@ -24,17 +25,8 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
   }
 
   return (
-    <>
-      <header className="flex items-center justify-between gap-4 border-b px-4 py-3 sm:px-6">
-        <span className="font-semibold">Doctor Tracker</span>
-        <div className="flex items-center gap-3">
-          <span className="hidden text-sm text-muted-foreground sm:inline">{user.email}</span>
-          <Button variant="outline" onClick={() => logout.mutate()} disabled={logout.isPending}>
-            Log out
-          </Button>
-        </div>
-      </header>
-      <main className="flex-1 p-4 sm:p-6">{children}</main>
-    </>
+    <AppShell userEmail={user.email} onLogout={() => logout.mutate()} loggingOut={logout.isPending}>
+      {children}
+    </AppShell>
   );
 }

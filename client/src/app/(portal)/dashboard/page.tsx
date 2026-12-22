@@ -1,8 +1,8 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/layout/page-header";
+
+export const metadata: Metadata = { title: "Dashboard | Doctor Tracker" };
+
 export default function DashboardPage() {
-  return (
-    <>
-      <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
-      <p className="mt-1 text-muted-foreground">Analytics will appear here.</p>
-    </>
-  );
+  return <PageHeader title="Dashboard" description="Analytics will appear here." />;
 }
