@@ -62,3 +62,10 @@
 - **Alternative:** Chart.js, which draws on a canvas and fits React less naturally.
 - **Trade-off:** a sizeable dependency, loaded by the dashboard route.
 - **Interview:** "The database does the counting; the browser only draws the results."
+
+## Styled dropdowns instead of native selects
+- **Problem:** the browser draws a native select's list, so it cannot be styled or positioned.
+- **Choice:** the shadcn (Base UI) select, wrapped once in `components/shared/select-menu.tsx`.
+- **Alternative:** native `<select>`, which is simpler and uses the phone's own picker.
+- **Trade-off:** more JavaScript, and forms need a controller instead of `register`.
+- **Interview:** "I moved to an accessible custom select for consistent design, and kept it in one component."

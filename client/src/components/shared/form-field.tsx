@@ -1,6 +1,8 @@
 import { useId } from "react";
+import { useController, type Control, type FieldValues, type Path } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SelectMenu, type Option } from "./select-menu";
 
 type FormFieldProps = React.ComponentProps<typeof Input> & {
   label: string;
@@ -29,34 +31,36 @@ export function FormField({ label, error, ...inputProps }: FormFieldProps) {
   );
 }
 
-type FormSelectProps = React.ComponentProps<"select"> & {
+type FormSelectProps<T extends FieldValues> = {
   label: string;
-  options: readonly (string | { value: string; label: string })[];
-  error?: string;
+  name: Path<T>;
+  control: Control<T>;
+  options: readonly Option[];
 };
 
-export function FormSelect({ label, options, error, ...selectProps }: FormSelectProps) {
+// The dropdown is not a native input, so it connects to the form through a controller.
+export function FormSelect<T extends FieldValues>({ label, name, control, options }: FormSelectProps<T>) {
   const id = useId();
+  const {
+    field: { ref, value, onChange, onBlur },
+    fieldState,
+  } = useController({ name, control });
+  const error = fieldState.error?.message;
+
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>
-      <select
+      <SelectMenu
         id={id}
-        className="h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive"
+        ref={ref}
+        value={value ?? ""}
+        options={options}
+        placeholder="Select…"
+        onChange={onChange}
+        onBlur={onBlur}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
-        {...selectProps}
-      >
-        <option value="">Select…</option>
-        {options.map((option) => {
-          const { value, label } = typeof option === "string" ? { value: option, label: option } : option;
-          return (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          );
-        })}
-      </select>
+      />
       {error && (
         <p id={`${id}-error`} className="text-sm text-destructive">
           {error}

@@ -1,9 +1,11 @@
+import { useId } from "react";
+import { SelectMenu, type Option } from "./select-menu";
+
 interface SelectFilterProps {
   label: string;
   allLabel: string;
   value: string;
-  // Plain text, or a value with a different label (such as an id with a name).
-  options: (string | { value: string; label: string })[];
+  options: Option[];
   onChange: (value: string) => void;
 }
 
@@ -11,21 +13,14 @@ const fieldClass =
   "h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
 export function SelectFilter({ label, allLabel, value, options, onChange }: SelectFilterProps) {
+  const id = useId();
   return (
-    <label className="block space-y-1 text-xs font-medium text-muted-foreground">
-      {label}
-      <select className={`${fieldClass} text-foreground`} value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{allLabel}</option>
-        {options.map((option) => {
-          const { value, label } = typeof option === "string" ? { value: option, label: option } : option;
-          return (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          );
-        })}
-      </select>
-    </label>
+    <div className="space-y-1">
+      <label htmlFor={id} className="block text-xs font-medium text-muted-foreground">
+        {label}
+      </label>
+      <SelectMenu id={id} value={value} options={[{ value: "", label: allLabel }, ...options]} onChange={onChange} />
+    </div>
   );
 }
 
@@ -38,10 +33,14 @@ interface DateFilterProps {
 }
 
 export function DateFilter({ label, value, min, max, onChange }: DateFilterProps) {
+  const id = useId();
   return (
-    <label className="block space-y-1 text-xs font-medium text-muted-foreground">
-      {label}
+    <div className="space-y-1">
+      <label htmlFor={id} className="block text-xs font-medium text-muted-foreground">
+        {label}
+      </label>
       <input
+        id={id}
         type="date"
         className={`${fieldClass} text-foreground`}
         value={value}
@@ -49,6 +48,6 @@ export function DateFilter({ label, value, min, max, onChange }: DateFilterProps
         max={max || undefined}
         onChange={(e) => onChange(e.target.value)}
       />
-    </label>
+    </div>
   );
 }

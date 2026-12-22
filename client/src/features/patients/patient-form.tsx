@@ -32,6 +32,7 @@ interface PatientFormProps {
 export function PatientForm({ defaultValues, submitLabel, doctors, onSave }: PatientFormProps) {
   const {
     register,
+    control,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
@@ -51,10 +52,10 @@ export function PatientForm({ defaultValues, submitLabel, doctors, onSave }: Pat
         <FormField label="Name" autoComplete="off" error={errors.name?.message} {...register("name")} />
       </div>
       <FormField label="Age" inputMode="numeric" error={errors.age?.message} {...register("age")} />
-      <FormSelect label="Gender" options={GENDERS} error={errors.gender?.message} {...register("gender")} />
+      <FormSelect label="Gender" options={GENDERS} name="gender" control={control} />
       <FormField label="Phone" type="tel" autoComplete="off" error={errors.phone?.message} {...register("phone")} />
       <FormField label="Email (optional)" type="email" autoComplete="off" error={errors.email?.message} {...register("email")} />
-      <FormSelect label="Condition" options={CONDITIONS} error={errors.condition?.message} {...register("condition")} />
+      <FormSelect label="Condition" options={CONDITIONS} name="condition" control={control} />
       <FormField label="Admission date" type="date" error={errors.admissionDate?.message} {...register("admissionDate")} />
       <div className="sm:col-span-2">
         <FormField label="Diagnosis (optional)" error={errors.diagnosis?.message} {...register("diagnosis")} />
@@ -64,8 +65,8 @@ export function PatientForm({ defaultValues, submitLabel, doctors, onSave }: Pat
           <FormSelect
             label="Doctor"
             options={doctors.map((doctor) => ({ value: doctor._id, label: doctor.name }))}
-            error={errors.doctorId?.message}
-            {...register("doctorId")}
+            name="doctorId"
+            control={control}
           />
         </div>
       )}
