@@ -97,3 +97,10 @@ readers, tooltip on hover, no sideways scroll on mobile and no page errors.
 **Fix:** the dashboard's hidden tables stretched the page and left blank space below the
 layout; they are now wrapped. On desktop only the content area scrolls, not the sidebar.
 Verified in headless Chrome at desktop and mobile sizes.
+
+## Step 10: prepare the API for Vercel
+- `app.ts` has a default export, connects to MongoDB before handling a request and reuses
+  the connection, and trusts Vercel's proxy header when running there.
+
+**Verified locally:** lint, type check, 11 tests and build pass; loading only the built
+`app.js` served health, two simultaneous first logins and the dashboard. Not yet deployed.
