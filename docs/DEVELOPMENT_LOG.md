@@ -41,3 +41,11 @@ and a forged cookie being rejected. Login page checked at desktop and mobile wid
 
 **Verified:** lint, type check and build pass. In headless Chrome: navigation without
 reload, active link, mobile menu opens and closes, no sideways scrolling at 390px.
+
+## Frontend step 4: doctor list
+- Search (debounced), specialization, hospital and date filters, pagination, URL state,
+  table and mobile cards, and loading, empty and error states.
+
+**Verified:** lint, type check and build pass. In headless Chrome against seed data:
+pagination, search (five keystrokes made one request), filters, refresh keeping state,
+clearing, empty and error states, and mobile cards without sideways scrolling.

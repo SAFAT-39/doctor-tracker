@@ -47,3 +47,10 @@
 - **Alternative:** MUI, which is quicker to start but harder to restyle.
 - **Trade-off:** we own and maintain the component code.
 - **Interview:** "Accessible building blocks that I can read and change."
+
+## List state in the URL
+- **Problem:** search, filters and page must survive refresh and be shareable.
+- **Choice:** URL query parameters as the only source of truth, passed to the API.
+- **Alternatives:** component state (lost on refresh); a global store (still lost on refresh).
+- **Trade-off:** values are strings and may be edited by hand, so the API validates them.
+- **Interview:** "The URL is the state, and TanStack Query caches each combination of it."
