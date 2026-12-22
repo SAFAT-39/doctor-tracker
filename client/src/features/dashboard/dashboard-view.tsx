@@ -76,6 +76,32 @@ export function DashboardView() {
       >
         <MonthlyChart data={data.admissionsByMonth} name="Admissions" />
       </ChartCard>
+
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <ChartCard
+          title="Patients per doctor"
+          description="The 10 doctors with the most patients"
+          data={data.patientsPerDoctor}
+        >
+          <RankedChart data={data.patientsPerDoctor} name="Patients" />
+        </ChartCard>
+        <div className="space-y-4">
+          <ChartCard
+            title="Patients by condition"
+            description="All patients"
+            data={byCondition}
+          >
+            <DonutChart data={byCondition} unit="patients" />
+          </ChartCard>
+          <ChartCard
+            title="Doctors by specialization"
+            description="All doctors"
+            data={data.doctorsBySpecialization}
+          >
+            <RankedChart data={data.doctorsBySpecialization} name="Doctors" />
+          </ChartCard>
+        </div>
+      </div>
     </div>
   );
 }
