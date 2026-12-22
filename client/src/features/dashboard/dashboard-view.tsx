@@ -63,7 +63,10 @@ export function DashboardView() {
                     {value.toLocaleString("en")}
                   </p>
                 </div>
-                <Icon className="size-8 text-primary " aria-hidden />
+                <Icon
+                  className="size-8 text-primary transition-transform duration-300 group-hover/card:scale-110"
+                  aria-hidden
+                />
               </CardContent>
             </Card>
           </Link>
