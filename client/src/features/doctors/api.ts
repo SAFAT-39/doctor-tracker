@@ -31,6 +31,13 @@ export function useDoctors(queryString: string) {
   });
 }
 
+export function useDoctor(id: string) {
+  return useQuery({
+    queryKey: ["doctors", "detail", id],
+    queryFn: () => api<Doctor>(`/doctors/${id}`),
+  });
+}
+
 export function useDoctorOptions() {
   return useQuery({
     queryKey: ["doctors", "options"],

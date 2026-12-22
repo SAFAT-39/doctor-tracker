@@ -57,3 +57,12 @@ clearing, empty and error states, and mobile cards without sideways scrolling.
 **Verified:** lint and type check pass. In headless Chrome against the local database:
 field errors, duplicate email, typed values kept, successful save, list refresh and an
 empty form on reopening. The test doctor was deleted afterwards.
+
+## Frontend step 6: doctor detail and patients
+- `/doctors/[id]` with doctor details, paginated patients, add patient and delete with
+  confirmation. Doctor names link to it. Server error mapping moved to `lib/form-errors.ts`.
+
+**Verified:** lint, type check and build pass. In headless Chrome against the local
+database: add, validation, cancel and confirm delete, patient count updates, last-page
+deletion, invalid id and mobile layout. The add-doctor checks were rerun. Test data was
+removed afterwards.

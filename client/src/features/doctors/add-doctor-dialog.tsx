@@ -17,6 +17,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ApiError } from "@/lib/api";
+import { applyServerError } from "@/lib/form-errors";
 import { useCreateDoctor, useDoctorOptions, type NewDoctor } from "./api";
 
 // Mirrors the server's rules to give quick feedback. The server still validates everything.
@@ -41,16 +42,11 @@ function AddDoctorForm({ onDone }: { onDone: () => void }) {
     formState: { errors },
   } = useForm<NewDoctor>({ resolver: zodResolver(schema), defaultValues: emptyDoctor });
 
-  // Puts a server error next to the field that caused it.
   function showServerError(error: Error) {
-    if (!(error instanceof ApiError)) {
-      setError("root", { message: "Could not reach the server" });
-    } else if (error.status === 409) {
+    if (error instanceof ApiError && error.status === 409) {
       setError("email", { message: "A doctor with this email already exists" });
-    } else if (error.errors.length > 0) {
-      for (const { field, message } of error.errors) setError(field as keyof NewDoctor, { message });
     } else {
-      setError("root", { message: error.message });
+      applyServerError(error, setError);
     }
   }
 

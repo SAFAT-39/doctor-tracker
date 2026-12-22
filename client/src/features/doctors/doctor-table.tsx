@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
@@ -23,7 +24,9 @@ export function DoctorTable({ doctors }: { doctors: Doctor[] }) {
             {doctors.map((doctor) => (
               <TableRow key={doctor._id}>
                 <TableCell className="py-3 pl-4">
-                  <p className="font-medium">{doctor.name}</p>
+                  <Link href={`/doctors/${doctor._id}`} className="font-medium hover:text-primary hover:underline">
+                    {doctor.name}
+                  </Link>
                   <p className="text-muted-foreground">{doctor.email}</p>
                 </TableCell>
                 <TableCell>
@@ -43,7 +46,9 @@ export function DoctorTable({ doctors }: { doctors: Doctor[] }) {
         {doctors.map((doctor) => (
           <li key={doctor._id} className="rounded-xl border bg-background p-4 text-sm">
             <div className="flex items-start justify-between gap-3">
-              <p className="font-medium">{doctor.name}</p>
+              <Link href={`/doctors/${doctor._id}`} className="font-medium text-primary underline-offset-4 hover:underline">
+                {doctor.name}
+              </Link>
               <Badge variant="secondary">{doctor.specialization}</Badge>
             </div>
             <p className="mt-1 text-muted-foreground">{doctor.hospital}</p>
