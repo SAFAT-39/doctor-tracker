@@ -26,3 +26,11 @@ use UTC days. Vercel deployment setup is still to do.
 
 **Verified:** lint, type check and build pass; the `api()` helper was checked with four
 temporary cases (success, empty response, validation error, non-JSON error).
+
+## Frontend step 2: login and protected routes
+- Login form (React Hook Form and Zod), route proxy, portal layout, logout and a
+  placeholder dashboard.
+
+**Verified:** lint, type check and build pass. In headless Chrome: redirect when logged
+out, field errors, wrong password, successful login, cookie hidden from scripts, logout
+and a forged cookie being rejected. Login page checked at desktop and mobile widths.
