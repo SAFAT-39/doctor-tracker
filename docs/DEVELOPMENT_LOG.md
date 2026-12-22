@@ -7,3 +7,15 @@
 
 **Verified:** lint, type check and build pass in both apps. The health check answers
 directly on port 4000 and through the Next.js app (tested on port 3100).
+
+## Block 1: backend
+- Auth, doctor, patient and dashboard APIs; Zod validation and central error handling.
+- Seed script for the admin and demo data.
+- API tests run against a local test database instead of the planned in-memory MongoDB,
+  which avoids an extra download.
+
+**Verified:** type check, lint, build and 11 API tests pass; live login and dashboard
+request succeed; query plans checked with `explain()`.
+
+**Known limitations:** behind a proxy, users may share one login rate limit; date filters
+use UTC days. Vercel deployment setup is still to do.

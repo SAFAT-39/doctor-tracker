@@ -1,7 +1,10 @@
 import { app } from "./app.js";
+import { connectDatabase } from "./config/db.js";
 import { env } from "./config/env.js";
 
-app.listen(env.port, (error) => {
+await connectDatabase();
+
+app.listen(env.PORT, (error) => {
   if (error) throw error;
-  console.log(`API listening on port ${env.port}`);
+  console.log(`API listening on port ${env.PORT}`);
 });
