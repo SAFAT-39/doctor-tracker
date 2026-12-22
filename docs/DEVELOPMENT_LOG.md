@@ -83,3 +83,17 @@ cards, and the doctor detail last-page case again. Test data was removed afterwa
 database: pre-filled values, field validation, saving, clearing optional fields,
 discarding on close, moving to another doctor, renaming then searching, and the mobile
 layout. Test data was removed afterwards. Adding a patient was not re-run in the browser.
+
+## Frontend step 9: dashboard
+- Totals for doctors and patients, and four Recharts charts: admissions per month,
+  patients per doctor (top 10) and doctors by specialization as bars, and patients by
+  condition as a donut with a labelled legend.
+- Adding a doctor now refreshes the dashboard data too.
+
+**Verified:** lint, type check and build pass. In headless Chrome against the local
+database: totals match the API, four charts render with a text version for screen
+readers, tooltip on hover, no sideways scroll on mobile and no page errors.
+
+**Fix:** the dashboard's hidden tables stretched the page and left blank space below the
+layout; they are now wrapped. On desktop only the content area scrolls, not the sidebar.
+Verified in headless Chrome at desktop and mobile sizes.

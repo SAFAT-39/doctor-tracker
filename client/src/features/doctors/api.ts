@@ -52,7 +52,8 @@ export function useCreateDoctor() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (doctor: NewDoctor) => api("/doctors", { method: "POST", body: doctor }),
-    // Refetches the list and the filter options, which now include the new doctor.
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["doctors"] }),
+    // Refetches the list, the filter options and the dashboard totals.
+    onSuccess: () =>
+      Promise.all(["doctors", "dashboard"].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))),
   });
 }

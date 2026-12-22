@@ -54,3 +54,11 @@
 - **Alternatives:** component state (lost on refresh); a global store (still lost on refresh).
 - **Trade-off:** values are strings and may be edited by hand, so the API validates them.
 - **Interview:** "The URL is the state, and TanStack Query caches each combination of it."
+
+## Recharts for dashboard charts
+- **Problem:** show counts and a monthly trend, readable on phones.
+- **Choice:** Recharts, fed by totals that MongoDB aggregates: bars for trend and ranking, a
+  donut for the four patient conditions.
+- **Alternative:** Chart.js, which draws on a canvas and fits React less naturally.
+- **Trade-off:** a sizeable dependency, loaded by the dashboard route.
+- **Interview:** "The database does the counting; the browser only draws the results."

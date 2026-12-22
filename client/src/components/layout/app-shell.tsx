@@ -36,9 +36,10 @@ export function AppShell({ userEmail, onLogout, loggingOut, children }: AppShell
     </div>
   );
 
+  // On desktop the shell is exactly one screen tall and only <main> scrolls.
   return (
-    <div className="flex flex-1 flex-col bg-muted/40 lg:flex-row">
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 border-r bg-background p-4 lg:flex">
+    <div className="flex flex-1 flex-col bg-muted/40 lg:h-dvh lg:flex-none lg:flex-row lg:overflow-hidden">
+      <aside className="hidden w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r bg-background p-4 lg:flex">
         <div className="px-3 pt-2">
           <Brand />
         </div>
@@ -60,8 +61,8 @@ export function AppShell({ userEmail, onLogout, loggingOut, children }: AppShell
         </Sheet>
       </header>
 
-      {/* min-w-0 lets wide tables scroll inside the page instead of stretching it. */}
-      <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
+      {/* min-w-0 stops wide tables stretching the page; relative keeps hidden elements inside. */}
+      <main className="relative min-w-0 flex-1 p-4 sm:p-6 lg:overflow-y-auto lg:p-8">
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>
     </div>
