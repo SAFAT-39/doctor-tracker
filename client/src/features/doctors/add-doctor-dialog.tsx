@@ -94,7 +94,7 @@ export function AddDoctorDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button className="h-10" />}>
+      <DialogTrigger render={<Button className="h-10 cursor-pointer" />}>
         <Plus aria-hidden /> Add doctor
       </DialogTrigger>
       {/* The form unmounts when closed, so it always opens empty. */}
