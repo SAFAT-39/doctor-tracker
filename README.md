@@ -12,16 +12,22 @@ talking to a separate Express REST API backed by MongoDB.
 
 ### Desktop
 
+![Login page](docs/screenshots/desktop-login.png)
 ![Dashboard with totals and charts](docs/screenshots/desktop-dashboard.png)
 ![Doctor list with search and filters](docs/screenshots/desktop-doctors.png)
 ![Patient list with search and filters](docs/screenshots/desktop-patients.png)
-![Login page](docs/screenshots/desktop-login.png)
+
+### Tablet
+
+| Login | Dashboard | Doctors | Patients | Filters |
+|---|---|---|---|---|
+| <img src="docs/screenshots/tablet-login.png" width="180" alt="Login page on a tablet"> | <img src="docs/screenshots/tablet-dashboard.png" width="180" alt="Dashboard on a tablet"> | <img src="docs/screenshots/tablet-doctors.png" width="180" alt="Doctor list on a tablet"> | <img src="docs/screenshots/tablet-patients.png" width="180" alt="Patient list on a tablet"> | <img src="docs/screenshots/tablet-filters.png" width="180" alt="Filter bottom sheet on a tablet"> |
 
 ### Mobile
 
-| Dashboard | Doctors | Patients |
-|---|---|---|
-| <img src="docs/screenshots/mobile-dashboard.png" width="240" alt="Dashboard on a phone"> | <img src="docs/screenshots/mobile-doctors.png" width="240" alt="Doctor list on a phone"> | <img src="docs/screenshots/mobile-patients.png" width="240" alt="Patient list on a phone"> |
+| Login | Dashboard | Doctors | Patients | Filters |
+|---|---|---|---|---|
+| <img src="docs/screenshots/mobile-login.png" width="180" alt="Login page on a phone"> | <img src="docs/screenshots/mobile-dashboard.png" width="180" alt="Dashboard on a phone"> | <img src="docs/screenshots/mobile-doctors.png" width="180" alt="Doctor list on a phone"> | <img src="docs/screenshots/mobile-patients.png" width="180" alt="Patient list on a phone"> | <img src="docs/screenshots/mobile-filters.png" width="180" alt="Filter bottom sheet on a phone"> |
 
 ## Features
 
@@ -33,7 +39,7 @@ talking to a separate Express REST API backed by MongoDB.
   and paginate.
 - **Dashboard:** total doctors and patients, admissions per month, patients per doctor,
   patients by condition and doctors by specialization.
-- **Experience:** responsive layout, loading, empty and error states, form validation
+- **Experience:** responsive layout with cards and a filter bottom sheet on phones and tablets, loading, empty and error states, form validation
   and success messages.
 
 ## Tech stack
