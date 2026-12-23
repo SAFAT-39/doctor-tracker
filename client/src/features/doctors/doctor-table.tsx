@@ -4,11 +4,11 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDate } from "@/lib/format";
 import type { Doctor } from "./api";
 
-// A table on wider screens and cards on phones, from the same data.
+// A table on wide screens and cards on phones and tablets, from the same data.
 export function DoctorTable({ doctors }: { doctors: Doctor[] }) {
   return (
     <>
-      <div className="hidden overflow-hidden rounded-xl border bg-background md:block">
+      <div className="hidden overflow-hidden rounded-xl border bg-background xl:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -42,7 +42,7 @@ export function DoctorTable({ doctors }: { doctors: Doctor[] }) {
         </Table>
       </div>
 
-      <ul className="space-y-3 md:hidden">
+      <ul className="grid gap-3 md:grid-cols-2 xl:hidden">
         {doctors.map((doctor) => (
           <li key={doctor._id} className="rounded-xl border bg-background p-4 text-sm">
             <div className="flex items-start justify-between gap-3">

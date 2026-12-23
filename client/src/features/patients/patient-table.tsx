@@ -33,7 +33,8 @@ function DoctorLink({ doctor }: { doctor: Patient["doctorId"] }) {
 export function PatientTable({ patients, showDoctor, renderActions }: PatientTableProps) {
   return (
     <>
-      <div className="hidden overflow-hidden rounded-xl border bg-background md:block">
+      {/* The table's columns only fit on wide screens, so smaller ones get cards. */}
+      <div className="hidden overflow-hidden rounded-xl border bg-background xl:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -73,9 +74,9 @@ export function PatientTable({ patients, showDoctor, renderActions }: PatientTab
         </Table>
       </div>
 
-      <ul className="space-y-3 md:hidden">
+      <ul className="grid gap-3 md:grid-cols-2 xl:hidden">
         {patients.map((patient) => (
-          <li key={patient._id} className="rounded-xl border bg-background p-4 text-sm">
+          <li key={patient._id} className="flex flex-col rounded-xl border bg-background p-4 text-sm">
             <div className="flex items-start justify-between gap-3">
               <p className="font-medium">{patient.name}</p>
               <ConditionBadge condition={patient.condition} />
@@ -89,7 +90,7 @@ export function PatientTable({ patients, showDoctor, renderActions }: PatientTab
                 <DoctorLink doctor={patient.doctorId} />
               </p>
             )}
-            <div className="mt-2 flex items-end justify-between gap-3">
+            <div className="mt-auto flex items-end justify-between gap-3 pt-2">
               <div>
                 <p>{patient.phone}</p>
                 <p className="text-muted-foreground">Admitted {formatDate(patient.admissionDate)}</p>
