@@ -78,8 +78,12 @@ export function FilterBar({ search, children, gridClassName, active, filtered, t
 
       <div className={cn("hidden gap-3 lg:grid", gridClassName)}>{children}</div>
       {filtered && (
-        <Button className="hidden cursor-pointer lg:inline-flex" variant="ghost" size="sm" onClick={onClear}>
-          Clear filters
+        <Button
+          className="hidden cursor-pointer border-primary/30 bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground lg:inline-flex"
+          variant="outline"
+          onClick={onClear}
+        >
+          <X aria-hidden /> Clear filters
         </Button>
       )}
     </div>
