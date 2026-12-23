@@ -26,7 +26,11 @@ export function LoginForm() {
   const busy = login.isPending || login.isSuccess;
 
   return (
-    <form onSubmit={handleSubmit((values) => login.mutate(values))} noValidate className="space-y-5">
+    <form
+      onSubmit={handleSubmit((values) => login.mutate(values))}
+      noValidate
+      className="space-y-5"
+    >
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
         <Input
@@ -38,7 +42,9 @@ export function LoginForm() {
           aria-describedby="email-error"
           {...register("email")}
         />
-        <p id="email-error" className="text-sm text-destructive">{errors.email?.message}</p>
+        <p id="email-error" className="text-sm text-destructive">
+          {errors.email?.message}
+        </p>
       </div>
 
       <div className="space-y-2">
@@ -52,16 +58,25 @@ export function LoginForm() {
           aria-describedby="password-error"
           {...register("password")}
         />
-        <p id="password-error" className="text-sm text-destructive">{errors.password?.message}</p>
+        <p id="password-error" className="text-sm text-destructive">
+          {errors.password?.message}
+        </p>
       </div>
 
       {login.error && (
-        <p role="alert" className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+        <p
+          role="alert"
+          className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive"
+        >
           {login.error.message}
         </p>
       )}
 
-      <Button type="submit" className="h-10 w-full" disabled={busy}>
+      <Button
+        type="submit"
+        className="h-10 w-full cursor-pointer"
+        disabled={busy}
+      >
         {busy && <LoaderCircle className="animate-spin" aria-hidden />}
         {busy ? "Signing in…" : "Sign in"}
       </Button>
