@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { LoaderCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,7 @@ export function LoginForm() {
       )}
 
       <Button type="submit" className="h-10 w-full" disabled={busy}>
+        {busy && <LoaderCircle className="animate-spin" aria-hidden />}
         {busy ? "Signing in…" : "Sign in"}
       </Button>
     </form>
