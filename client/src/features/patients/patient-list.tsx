@@ -1,14 +1,15 @@
 "use client";
 
+import { FilterBar } from "@/components/shared/filter-bar";
 import { DateFilter, SelectFilter } from "@/components/shared/filter-fields";
 import { Pagination } from "@/components/shared/pagination";
 import { SearchInput } from "@/components/shared/search-input";
 import { StateMessage } from "@/components/shared/state-message";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDoctorOptions } from "@/features/doctors/api";
 import { useListParams } from "@/hooks/use-list-params";
 import { usePastLastPage } from "@/hooks/use-past-last-page";
+import { formatDate } from "@/lib/format";
 import { CONDITIONS, GENDERS, usePatients } from "./api";
 import { PatientActions } from "./patient-actions";
 import { PatientTable } from "./patient-table";
@@ -23,6 +24,16 @@ export function PatientList() {
 
   const value = (key: string) => params.get(key) ?? "";
   const filtered = FILTERS.some((key) => params.has(key));
+
+  // Chips for the filters in use, shown on phones and tablets.
+  const doctorName = options?.doctors.find((doctor) => doctor._id === value("doctorId"))?.name;
+  const active = [
+    { key: "condition", label: value("condition") },
+    { key: "gender", label: value("gender") },
+    { key: "doctorId", label: value("doctorId") && (doctorName ?? "Doctor") },
+    { key: "from", label: value("from") && `From ${formatDate(value("from"))}` },
+    { key: "to", label: value("to") && `To ${formatDate(value("to"))}` },
+  ].filter((filter) => filter.label);
 
   function renderResults() {
     if (error) {
@@ -73,12 +84,21 @@ export function PatientList() {
 
   return (
     <div className="space-y-4">
-      <SearchInput
-        label="Search by name, email or phone"
-        value={value("search")}
-        onSearch={(search) => setParams({ search })}
-      />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-5">
+      <FilterBar
+        search={
+          <SearchInput
+            label="Search by name, email or phone"
+            value={value("search")}
+            onSearch={(search) => setParams({ search })}
+          />
+        }
+        gridClassName="lg:grid-cols-3 xl:grid-cols-5"
+        active={active}
+        filtered={filtered}
+        total={data?.total}
+        onRemove={(key) => setParams({ [key]: "" })}
+        onClear={clearParams}
+      >
         <SelectFilter
           label="Condition"
           allLabel="All conditions"
@@ -117,17 +137,7 @@ export function PatientList() {
           min={value("from")}
           onChange={(to) => setParams({ to })}
         />
-      </div>
-      {filtered && (
-        <Button
-          className={"hover:cursor-pointer"}
-          variant="ghost"
-          size="sm"
-          onClick={clearParams}
-        >
-          Clear filters
-        </Button>
-      )}
+      </FilterBar>
       {renderResults()}
     </div>
   );

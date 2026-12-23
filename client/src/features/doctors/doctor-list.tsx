@@ -1,12 +1,13 @@
 "use client";
 
+import { FilterBar } from "@/components/shared/filter-bar";
 import { DateFilter, SelectFilter } from "@/components/shared/filter-fields";
 import { Pagination } from "@/components/shared/pagination";
 import { SearchInput } from "@/components/shared/search-input";
 import { StateMessage } from "@/components/shared/state-message";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useListParams } from "@/hooks/use-list-params";
+import { formatDate } from "@/lib/format";
 import { useDoctorOptions, useDoctors } from "./api";
 import { DoctorTable } from "./doctor-table";
 
@@ -17,6 +18,14 @@ export function DoctorList() {
 
   const value = (key: string) => params.get(key) ?? "";
   const filtered = ["search", "specialization", "hospital", "from", "to"].some((key) => params.has(key));
+
+  // Chips for the filters in use, shown on phones and tablets.
+  const active = [
+    { key: "specialization", label: value("specialization") },
+    { key: "hospital", label: value("hospital") },
+    { key: "from", label: value("from") && `From ${formatDate(value("from"))}` },
+    { key: "to", label: value("to") && `To ${formatDate(value("to"))}` },
+  ].filter((filter) => filter.label);
 
   function renderResults() {
     if (error) {
@@ -63,12 +72,21 @@ export function DoctorList() {
 
   return (
     <div className="space-y-4">
-      <SearchInput
-        label="Search by name, email or phone"
-        value={value("search")}
-        onSearch={(search) => setParams({ search })}
-      />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <FilterBar
+        search={
+          <SearchInput
+            label="Search by name, email or phone"
+            value={value("search")}
+            onSearch={(search) => setParams({ search })}
+          />
+        }
+        gridClassName="lg:grid-cols-4"
+        active={active}
+        filtered={filtered}
+        total={data?.total}
+        onRemove={(key) => setParams({ [key]: "" })}
+        onClear={clearParams}
+      >
         <SelectFilter
           label="Specialization"
           allLabel="All specializations"
@@ -95,17 +113,7 @@ export function DoctorList() {
           min={value("from")}
           onChange={(to) => setParams({ to })}
         />
-      </div>
-      {filtered && (
-        <Button
-          className={"hover:cursor-pointer"}
-          variant="ghost"
-          size="sm"
-          onClick={clearParams}
-        >
-          Clear filters
-        </Button>
-      )}
+      </FilterBar>
       {renderResults()}
     </div>
   );

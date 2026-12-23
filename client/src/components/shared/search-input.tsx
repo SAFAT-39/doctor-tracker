@@ -27,12 +27,15 @@ export function SearchInput({ value, onSearch, label }: SearchInputProps) {
 
   return (
     <div className="relative">
-      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+      <Search
+        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+        aria-hidden
+      />
       <Input
         ref={input}
         type="search"
         aria-label={label}
-        placeholder={label}
+        placeholder="Name, email or phone"
         defaultValue={value}
         maxLength={100}
         className="h-10 bg-background pl-9"
